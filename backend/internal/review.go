@@ -47,3 +47,29 @@ func Analyze(code, language string) Result {
 		}
 
 
+		if trimmed == "using namespace std;" &&
+			strings.EqualFold(language, "cpp") {
+			result.Findings = append(result.Findings, Finding{
+				Rule:     "CPP_NAMESPACE",
+				Severity: "info",
+				Title:    "Namespace usage",
+				Message:  "Consider using explicit std:: qualifiers in larger projects.",
+				Line:     i + 1,
+			})
+		}
+
+		if strings.Contains(trimmed, "bits/stdc++.h") &&
+			strings.EqualFold(language, "cpp") {
+			result.Findings = append(result.Findings, Finding{
+				Rule:     "CPP_NON_STANDARD_HEADER",
+				Severity: "warning",
+				Title:    "Non-standard header",
+				Message:  "bits/stdc++.h is compiler-specific. Prefer standard headers for portable code.",
+				Line:     i + 1,
+			})
+		}
+	}
+
+	return result
+}
+
