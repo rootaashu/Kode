@@ -7,8 +7,8 @@ import (
 	"os"
 	"time"
 
-	"github.com/rootaashu/Kode/Kode/internal/api"
-	"github.com/rootaashu/Kode/Kode/internal/config"
+	"github.com/rootaashu/Kode/internal/api"
+	"github.com/rootaashu/Kode/internal/config"
 )
 
 func main() {
