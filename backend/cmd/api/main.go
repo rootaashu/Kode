@@ -19,7 +19,7 @@ func main() {
 
 	mux.HandleFunc("/health", api.HealthHandler)
 
-	mux.HandleFunc("api/v!/reviews", api.ReviewHandler)
+	mux.HandleFunc("api/v1/reviews", api.ReviewHandler)
 
 	handler := api.CORSMiddleware(cfg.AllowedOrigin, mux)
 
