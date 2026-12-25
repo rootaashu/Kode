@@ -1,4 +1,3 @@
-
 package api
 
 import "net/http"
@@ -27,4 +26,3 @@ func CORSMiddleware(allowedOrigin string, next http.Handler) http.Handler {
 		next.ServeHTTP(w, r)
 	})
 }
-

@@ -14,11 +14,11 @@ import (
 func main() {
 	cfg := config.Load()
 
-	mux := http.NewServerMux()
+	mux := http.NewServeMux()
 
 	mux.HandleFunc("/health", api.HealthHandler)
 
-	mux.HandleFunc("api/v1/reviews", api.ReviewHandler)
+	mux.HandleFunc("/api/v1/reviews", api.ReviewHandler)
 
 	handler := api.CORSMiddleware(cfg.AllowedOrigin, mux)
 
@@ -31,7 +31,7 @@ func main() {
 		IdleTimeout:       60 * time.Second,
 	}
 
-	log.PRintf("KODE API starting on port %s", cfg.Port)
+	log.Printf("KODE API starting on port %s", cfg.Port)
 
 	if err := server.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 		log.Printf("Server failed: %v", err)

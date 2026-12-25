@@ -1,4 +1,3 @@
-
 package config
 
 import "os"
@@ -24,4 +23,3 @@ func Load() Config {
 		AllowedOrigin: origin,
 	}
 }
-

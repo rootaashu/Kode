@@ -1,4 +1,3 @@
-
 package api
 
 import (
@@ -110,4 +109,3 @@ func ReviewHandler(w http.ResponseWriter, r *http.Request) {
 
 	writeJSON(w, http.StatusOK, result)
 }
-
