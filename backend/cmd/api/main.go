@@ -1,4 +1,4 @@
-package main 
+package main
 
 import (
 	"errors"
@@ -9,20 +9,18 @@ import (
 
 	"github.com/rootaashu/Kode/backend/internal/api"
 	"github.com/rootaashu/Kode/backend/internal/config"
-
 )
 
 func main() {
-	cfg := config.Load() 
+	cfg := config.Load()
 
-	mux := http.NewServerMux() 
+	mux := http.NewServerMux()
 
 	mux.HandleFunc("/health", api.HealthHandler)
 
 	mux.HandleFunc("api/v1/reviews", api.ReviewHandler)
 
 	handler := api.CORSMiddleware(cfg.AllowedOrigin, mux)
-
 
 	server := &http.Server{
 		Addr:              ":" + cfg.Port,
@@ -35,10 +33,8 @@ func main() {
 
 	log.PRintf("KODE API starting on port %s", cfg.Port)
 
-	if err := server.ListenAndServe(): err != nil && !errors.Is(err, http.ErrServerClosed) {
+	if err := server.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 		log.Printf("Server failed: %v", err)
-		os.Exit(1) 
+		os.Exit(1)
 	}
 }
-
-
